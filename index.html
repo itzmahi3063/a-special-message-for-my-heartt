@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message for Sifa</title>
+    <style>
+        body {
+            font-family: ' cursive', sans-serif;
+            background: linear-gradient(to right, #ffecd2 0%, #fcb69f 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #333;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .envelope-container {
+            position: relative;
+            width: 300px; /* Adjust size as needed */
+            height: 200px; /* Adjust size as needed */
+            margin: 0 auto 30px auto;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            cursor: pointer;
+            transition: transform 0.8s ease-in-out;
+            /* Initially closed */
+        }
+
+        .envelope-container:hover {
+            transform: translateY(-10px);
+        }
+
+        .envelope-front, .envelope-back, .envelope-flap {
+            position: absolute;
+            background-color: #ffb6c1; /* Light pink */
+            border: 2px solid #e94e77;
+        }
+
+        .envelope-back {
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            z-index: 1;
+        }
+
+        .envelope-front {
+            width: 96%;
+            height: 96%;
+            top: 2%;
+            left: 2%;
+            background-color: #f7d7e0; /* Lighter pink for front */
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .envelope-flap {
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-bottom: 100px solid #ffb6c1; /* Pink flap */
+            top: 0;
+            left: 0;
+            transform-origin: top;
+            transform: rotateX(0deg); /* Initially closed */
+            transition: transform 0.5s ease-in-out;
+            z-index: 3;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+
+        .envelope-container.opened .envelope-flap {
+            transform: rotateX(180deg); /* Opens on 'opened' class */
+        }
+
+        .heart-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 60px;
+            color: #e94e77;
+            cursor: pointer;
+            z-index: 4;
+            transition: transform 0.3s ease, color 0.3s ease;
+            animation: pulse 1.5s infinite;
+        }
+
+        .heart-button:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            color: #ff6b6b;
+        }
+
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.05); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .letter-text {
+            color: #e94e77;
+            font-size: 1.5em;
+            margin-top: 20px;
+        }
+
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 100; /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgba(0,0,0,0.6); /* Black w/ opacity */
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #fceabb 0%, #f8b500 100%); /* Golden gradient */
+            margin: auto;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            width: 85%;
+            max-width: 600px;
+            text-align: center;
+            position: relative;
+            animation: fadeInScale 0.6s ease-out;
+            color: #7b3f00; /* Darker brown for text */
+            border: 5px solid #ffd700; /* Golden border */
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.8) translateY(-50px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .close-button {
+            color: #a0522d;
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-button:hover,
+        .close-button:focus {
+            color: #d2691e;
+            text-decoration: none;
+        }
+
+        .modal-heading {
+            font-family: ' cursive', sans-serif;
+            font-size: 3em;
+            color: #a0522d;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .modal-text {
+            font-family: 'Georgia', serif;
+            font-size: 1.4em;
+            line-height: 1.8;
+            color: #8b4513;
+            margin-bottom: 30px;
+        }
+
+        .modal-signature {
+            font-family: ' cursive', sans-serif;
+            font-size: 1.6em;
+            color: #a0522d;
+            margin-top: 40px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* Background animated hearts */
+        .bg-heart {
+            position: absolute;
+            font-size: 3em;
+            color: rgba(255, 107, 107, 0.2);
+            animation: floatHearts 15s infinite ease-in-out;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 0;
+        }
+
+        .bg-heart:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; font-size: 2em;}
+        .bg-heart:nth-child(2) { top: 20%; left: 80%; animation-delay: 2s; font-size: 3.5em;}
+        .bg-heart:nth-child(3) { top: 50%; left: 20%; animation-delay: 4s; font-size: 2.8em;}
+        .bg-heart:nth-child(4) { top: 70%; left: 90%; animation-delay: 6s; font-size: 2.2em;}
+        .bg-heart:nth-child(5) { top: 85%; left: 15%; animation-delay: 8s; font-size: 3.2em;}
+        .bg-heart:nth-child(6) { top: 30%; left: 45%; animation-delay: 10s; font-size: 2.5em;}
+        .bg-heart:nth-child(7) { top: 60%; left: 70%; animation-delay: 12s; font-size: 3em;}
+
+
+        @keyframes floatHearts {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="bg-heart">&#10084;</div>
+    <div class="bg-heart">&#10084;</div>
+    <div class="bg-heart">&#10084;</div>
+    <div class="bg-heart">&#10084;</div>
+    <div class="bg-heart">&#10084;</div>
+    <div class="bg-heart">&#10084;</div>
+    <div class="bg-heart">&#10084;</div>
+
+    <div class="container">
+        <h1>A Letter Just For You, Sifa!</h1>
+        <p>Click the heart on the envelope to reveal a special message.</p>
+        
+        <div class="envelope-container">
+            <div class="envelope-back"></div>
+            <div class="envelope-flap"></div>
+            <div class="envelope-front">
+                <span class="heart-button" onclick="openLetter()">&#10084;</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- The Modal -->
+    <div id="myModal" class="modal">
+        <!-- Modal content -->
+        <div class="modal-content">
+            <span class="close-button" onclick="closeLetter()">&times;</span>
+            <h2 class="modal-heading">My Dearest Sifa,</h2>
+            <p class="modal-text">
+                I cannot even begin to explain how special you are to me. The very first time I saw your smile, I immediately had a crush on you. Your smile is incredibly cute, so much so that words truly can't describe it. You are genuinely so pretty.
+                <br><br>
+                I am ready to do anything for you. You are my absolute favorite person. Every moment with you feels like a dream, and my heart beats only for you. You are the missing piece I never knew I needed, and now that I've found you, I never want to let you go.
+            </p>
+            <p class="modal-signature">With all my love,</p>
+            <p class="modal-signature">Your ginipig</p>
+        </div>
+    </div>
+
+    <script>
+        function openLetter() {
+            const envelope = document.querySelector('.envelope-container');
+            envelope.classList.add('opened'); // Open the flap
+            
+            // Delay showing the modal slightly after the flap animation starts
+            setTimeout(() => {
+                document.getElementById("myModal").style.display = "flex";
+            }, 500); // Adjust delay as needed (e.g., 500ms for half a second)
+        }
+
+        function closeLetter() {
+            document.getElementById("myModal").style.display = "none";
+            const envelope = document.querySelector('.envelope-container');
+            envelope.classList.remove('opened'); // Close the flap
+        }
+
+        // Close the modal if the user clicks anywhere outside of it
+        window.onclick = function(event) {
+            var modal = document.getElementById("myModal");
+            if (event.target == modal) {
+                closeLetter();
+            }
+        }
+    </script>
+</body>
+</html>
